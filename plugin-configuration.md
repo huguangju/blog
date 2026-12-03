@@ -4,7 +4,7 @@
 
 ### 1. 搜索功能
 
-- **插件**: `searchPro: true`
+- **插件**: `slimsearch: true`（依赖 `@vuepress/plugin-slimsearch`）
 - **功能**: 全文搜索，支持中英文
 - **状态**: ✅ 已启用
 
@@ -56,7 +56,7 @@
 
 ## 插件配置说明
 
-所有插件配置都在 `src/.vuepress/theme.ts` 文件的 `plugins` 对象中。当前配置的插件都是 vuepress-theme-hope 主题内置支持的，无需额外安装依赖。
+所有插件配置都在 `src/.vuepress/theme.ts` 文件的 `plugins` 对象中。大部分插件由 vuepress-theme-hope 主题内置支持；可选的搜索插件（如 `slimsearch`）需要单独安装对应依赖。
 
 ## 图标文件准备
 

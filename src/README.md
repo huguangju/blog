@@ -4,7 +4,7 @@ layout: Blog
 icon: ant-design:home-outlined
 title: 主页
 heroImage: /logo.svg
-heroText: Carson's blog
+heroText: Hugo's blog
 tagline: 积跬步以至千里
 # projects:
 #   - icon: project

@@ -93,7 +93,7 @@ express
 
 将 `包本身` 和 `依赖` 放在同一个node_module下面，与原生 Node 解析完全兼容，又能将 package 与相关的依赖很好地组织到一起，设计精妙。
 
-![image.png](../.vuepress/public/assets/images/node-modules-structure.jpg)
+![image.png](/assets/images/node-modules-structure.jpg)
 
 可以看到，node_modules 下面的依赖包跟 package.json 声明的依赖基本保持一致，整体上更清晰规范。
 

@@ -8,12 +8,6 @@ export default navbar([
     prefix: "/frontend/",
     children: [
       {
-        text: "前端技术",
-        icon: "code",
-        link: "",
-        activeMatch: "^/frontend/$",
-      },
-      {
         text: "源码学习",
         icon: "search",
         link: "source-code/",
@@ -46,12 +40,6 @@ export default navbar([
     prefix: "/reading/",
     children: [
       {
-        text: "读书笔记",
-        icon: "read",
-        link: "",
-        activeMatch: "^/reading/$",
-      },
-      {
         text: "技术书籍",
         icon: "code",
         link: "technical/",
@@ -64,16 +52,10 @@ export default navbar([
     ],
   },
   {
-    text: "资源分享",
+    text: "资源",
     icon: "share",
     prefix: "/resources/",
     children: [
-      {
-        text: "资源分享",
-        icon: "share",
-        link: "",
-        activeMatch: "^/resources/$",
-      },
       {
         text: "开发工具",
         icon: "tool",

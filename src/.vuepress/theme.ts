@@ -66,7 +66,7 @@ export default hopeTheme({
     icon: {
       assets: "iconify",
     },
-    search: true,
+    slimsearch: true,
     comment: {
       provider: "Giscus",
       repo: "huguangju/blog",
