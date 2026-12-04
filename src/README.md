@@ -3,10 +3,7 @@ home: true
 layout: Blog
 icon: ant-design:home-outlined
 title: 主页
-heroImage: /logo.svg
-heroText: 半亩方塘
-tagline: 偶尔起个涟漪
-bgImage: false
+hero: false
 # projects:
 #   - icon: project
 #     name: 项目名称

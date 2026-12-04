@@ -44,10 +44,29 @@
   box-shadow: none;
 }
 
-.vp-blog-info-wrapper .vp-page .vp-blogger-info {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  box-shadow: none;
+// 隐藏博主信息卡（含移动端侧边栏）
+.vp-blogger-info,
+.vp-sidebar .vp-blogger-info.mobile {
+  display: none;
+}
+
+// 类型切换：标签置首，文章置末
+.vp-blog-type-switcher {
+  .vp-blog-type-button:nth-child(1) {
+    order: 4; // 文章
+  }
+
+  .vp-blog-type-button:nth-child(2) {
+    order: 2; // 分类
+  }
+
+  .vp-blog-type-button:nth-child(3) {
+    order: 1; // 标签
+  }
+
+  .vp-blog-type-button:nth-child(4) {
+    order: 3; // 时间轴
+  }
 }
 
 // 标签、分类：去掉阴影与缩放

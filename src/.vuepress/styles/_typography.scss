@@ -50,41 +50,6 @@
   }
 }
 
-// 首页 hero 收紧
-.vp-blog-hero {
-  height: 300px;
-}
-
-.vp-blog-hero-title {
-  margin: 0.35rem auto;
-  font-size: 1.85rem;
-  font-weight: 600;
-}
-
-.vp-blog-hero-description {
-  margin-top: 0.9rem;
-  font-size: 1.1rem;
-}
-
-.vp-blog-hero-image {
-  max-height: 8rem;
-  margin: 1rem auto;
-}
-
-@media (max-width: 719px) {
-  .vp-blog-hero {
-    height: 260px;
-  }
-
-  .vp-blog-hero-title {
-    font-size: 1.6rem;
-  }
-
-  .vp-blog-hero-image {
-    max-height: 6rem;
-  }
-}
-
 // 引用块
 #markdown-content blockquote {
   margin: 1rem 0;
