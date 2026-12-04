@@ -6,8 +6,8 @@ export default defineUserConfig({
   base: "/",
 
   lang: "zh-CN",
-  title: "Hugo's FED Blog",
-  description: "前端技术博客",
+  title: "半亩方塘",
+  description: "半亩方塘，一个开发者的自留地。读过的、踩过的，都收在这里。",
 
   theme,
 

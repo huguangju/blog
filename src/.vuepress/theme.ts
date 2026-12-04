@@ -27,8 +27,7 @@ export default hopeTheme({
   displayFooter: true,
 
   blog: {
-    description: "一个前端开发者的随手笔记",
-    intro: "/about/",
+    description: "给路过的东西，留个位置。",
     medias: {
       GitHub: "https://github.com/huguangju",
     },

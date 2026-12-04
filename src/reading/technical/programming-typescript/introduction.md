@@ -1,9 +1,9 @@
 ---
 title: TypeScript 概述
 category:
-  - TypeScript
+  - 读书
 tag:
-  - 读书笔记
+  - TypeScript
 ---
 
 TypeScript 能让代码更好地弹性伸缩，它开发的程序更安全（类型安全）。

@@ -4,8 +4,8 @@ layout: Blog
 icon: ant-design:home-outlined
 title: 主页
 heroImage: /logo.svg
-heroText: Hugo's blog
-tagline: 积跬步以至千里
+heroText: 半亩方塘
+tagline: 偶尔起个涟漪
 # projects:
 #   - icon: project
 #     name: 项目名称

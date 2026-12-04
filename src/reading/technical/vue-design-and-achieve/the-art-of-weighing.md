@@ -1,9 +1,9 @@
 ---
 title: 权衡的艺术
 category:
-  - Vue
+  - 读书
 tag:
-  - 读书笔记
+  - Vue
 date: 2023-04-06
 order: 1
 ---

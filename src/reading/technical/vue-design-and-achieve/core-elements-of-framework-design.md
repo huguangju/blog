@@ -1,9 +1,9 @@
 ---
 title: 框架设计的核心要素
 category:
-  - Vue
+  - 读书
 tag:
-  - 读书笔记
+  - Vue
 article: false
 order: 2
 ---

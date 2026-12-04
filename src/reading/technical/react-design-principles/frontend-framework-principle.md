@@ -1,9 +1,9 @@
 ---
 title: 前端框架原理概览
 category:
-  - React
+  - 读书
 tag:
-  - 读书笔记
+  - React
 ---
 
 ## 始识前端框架

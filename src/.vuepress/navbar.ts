@@ -3,12 +3,12 @@ import { navbar } from "vuepress-theme-hope";
 export default navbar([
   "/",
   {
-    text: "前端技术",
+    text: "前端",
     icon: "code",
     prefix: "/frontend/",
     children: [
       {
-        text: "源码学习",
+        text: "源码解析",
         icon: "search",
         link: "source-code/",
       },
@@ -22,11 +22,6 @@ export default navbar([
         icon: "speed",
         link: "performance/",
       },
-      {
-        text: "基础知识",
-        icon: "book",
-        link: "fundamentals/",
-      },
     ],
   },
   {
@@ -35,57 +30,13 @@ export default navbar([
     link: "/algorithm/",
   },
   {
-    text: "读书笔记",
+    text: "读书",
     icon: "read",
-    prefix: "/reading/",
-    children: [
-      {
-        text: "技术书籍",
-        icon: "code",
-        link: "technical/",
-      },
-      {
-        text: "非技术书籍",
-        icon: "book",
-        link: "non-technical/",
-      },
-    ],
+    link: "/reading/",
   },
   {
-    text: "资源",
+    text: "导航",
     icon: "share",
-    prefix: "/resources/",
-    children: [
-      {
-        text: "开发工具",
-        icon: "tool",
-        link: "tools/",
-      },
-      {
-        text: "优秀库推荐",
-        icon: "star",
-        link: "libraries/",
-      },
-      {
-        text: "面试相关",
-        icon: "user",
-        link: "interview/",
-      },
-    ],
-  },
-  {
-    text: "项目实战",
-    icon: "rocket",
-    link: "/projects/",
-  },
-  {
-    text: "生活记录",
-    icon: "heart",
-    link: "/life/",
-  },
-  {
-    text: "关于",
-    icon: "user",
-    link: "/about/",
+    link: "/resources/",
   },
 ]);

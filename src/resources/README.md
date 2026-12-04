@@ -1,5 +1,7 @@
 ---
 title: 导航
+icon: share
+index: false
 article: false
 ---
 

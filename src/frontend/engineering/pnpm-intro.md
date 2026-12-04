@@ -2,9 +2,10 @@
 title: pnpm 特性及基本使用
 date: 2023-02-20
 category:
-  - 工程化
+  - 前端
 tag:
   - pnpm
+  - 工程化
 ---
 
 ## 什么是 pnpm?
