@@ -23,11 +23,11 @@ export default hopeTheme({
   sidebar,
 
   // 页脚
-  footer: "Copyright © 2022-2025 Hugo",
+  footer: "Copyright © 2022-2026 Hugo",
   displayFooter: true,
 
   blog: {
-    description: "给路过的东西，留个位置。",
+    description: "给路过的东西，留个位置",
     medias: {
       GitHub: "https://github.com/huguangju",
     },
@@ -44,8 +44,8 @@ export default hopeTheme({
     highlighter: {
       type: "shiki",
       themes: {
-        light: "github-light",
-        dark: "github-dark",
+        light: "dark-plus",
+        dark: "dark-plus",
       },
       langs: [
         "bash",

@@ -2,6 +2,7 @@
   "name": "hugo-blog",
   "description": "Hugo's blog",
   "version": "0.0.0",
+  "packageManager": "pnpm@12.26.0",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -14,14 +15,17 @@
     "type-check": "vue-tsc --noEmit"
   },
   "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/maple-mono": "^5.3.0",
     "@vuepress/bundler-vite": "2.0.0-rc.32",
-    "sass-embedded": "^1.108.2",
-    "vue": "^3.5.45",
-    "vuepress": "2.0.0-rc.32",
-    "vuepress-theme-hope": "2.0.0-rc.111",
     "@vuepress/plugin-slimsearch": "2.0.0-rc.139",
+    "lxgw-wenkai-screen-webfont": "^1.7.0",
+    "sass-embedded": "^1.108.2",
     "typescript": "^5.9.3",
-    "vue-tsc": "^3.3.14"
+    "vue": "^3.5.46",
+    "vue-tsc": "^3.3.14",
+    "vuepress": "2.0.0-rc.32",
+    "vuepress-theme-hope": "2.0.0-rc.111"
   },
   "dependencies": {
     "@giscus/vue": "^3.1.1"

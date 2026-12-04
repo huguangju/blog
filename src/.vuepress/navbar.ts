@@ -13,7 +13,7 @@ export default navbar([
         link: "source-code/",
       },
       {
-        text: "前端工程化",
+        text: "工程化",
         icon: "tool",
         link: "engineering/",
       },

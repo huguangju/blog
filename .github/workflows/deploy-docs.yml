@@ -1,48 +1,53 @@
-
 name: 部署文档
 
 on:
   push:
     branches:
       - main
+  # 支持在 Actions 页面手动重新部署
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+# 同一分支连续推送时，取消正在运行的旧部署
+concurrency:
+  group: deploy-docs-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   deploy-gh-pages:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-          # 如果你文档需要 Git 子模块，取消注释下一行
-          # submodules: true
+          # 当前未使用基于 git 的时间戳/贡献者插件，浅拉取即可
+          fetch-depth: 1
 
       - name: 设置 pnpm
+        # 版本取自 package.json 的 packageManager 字段，保证与本地一致
         uses: pnpm/action-setup@v4
-        with:
-          version: 8
-
 
       - name: 设置 Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
 
       - name: 安装依赖
-        run: |
-          corepack enable
-          pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: 类型检查
+        run: pnpm type-check
 
       - name: 构建文档
         env:
           NODE_OPTIONS: --max_old_space_size=8192
-        run: |-
-          pnpm run docs:build
-          > src/.vuepress/dist/.nojekyll
+        run: |
+          pnpm docs:build
+          touch src/.vuepress/dist/.nojekyll
 
       - name: 部署文档
         uses: JamesIves/github-pages-deploy-action@v4

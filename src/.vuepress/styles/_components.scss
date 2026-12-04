@@ -1,0 +1,66 @@
+// 导航栏、侧边栏：用细线代替阴影
+.vp-navbar {
+  border-bottom: 1px solid var(--vp-c-divider);
+  box-shadow: none;
+}
+
+.vp-sidebar {
+  border-inline-end: 1px solid var(--vp-c-divider);
+  box-shadow: none;
+}
+
+.vp-dropdown {
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 8px 24px rgba(16, 24, 32, 0.06);
+}
+
+// 文章卡片
+.vp-article-item {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  box-shadow: none;
+
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
+}
+
+.vp-article-item:hover {
+  border-color: var(--vp-c-border);
+  box-shadow: none;
+}
+
+@media (max-width: 719px) {
+  .vp-article-item {
+    padding: 0.85rem 1rem;
+  }
+}
+
+// 右侧信息卡
+.vp-page .vp-blog-infos {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.vp-blog-info-wrapper .vp-page .vp-blogger-info {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+// 标签、分类：去掉阴影与缩放
+.vp-tag,
+.vp-category {
+  box-shadow: none;
+}
+
+.vp-tag.active,
+.vp-category.active {
+  box-shadow: none;
+}
+
+.vp-tag.active {
+  transform: none;
+}

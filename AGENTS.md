@@ -8,7 +8,7 @@
 - 基于 **VuePress 2** + **vuepress-theme-hope** 的个人前端技术博客
 - 文章使用中文（zh-CN），偏技术分享，目标读者是前端开发者
 - 站点地址：<https://huguangju.cn>，推送 `main` 后由 GitHub Actions 部署到 `gh-pages`
-- Node.js **20**，包管理器仅使用 **pnpm 8**（已有 `pnpm-lock.yaml`，不要生成 npm/yarn 锁文件）
+- Node.js **24**，包管理器仅使用 **pnpm 12**（版本由 `package.json` 的 `packageManager` 字段锁定；已有 `pnpm-lock.yaml`，不要生成 npm/yarn 锁文件）
 
 ## 常用命令
 

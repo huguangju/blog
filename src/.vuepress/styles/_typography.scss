@@ -1,0 +1,120 @@
+// 正文
+[vp-content]:not(.custom) #markdown-content {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+[vp-content]:not(.custom) #markdown-content > p,
+[vp-content]:not(.custom) #markdown-content > ul p,
+[vp-content]:not(.custom) #markdown-content > ol p {
+  margin: 1em 0;
+  text-align: start;
+  hyphens: none;
+}
+
+// 标题层级：只靠字号和字重，去掉下划线
+#markdown-content h2 {
+  padding-bottom: 0;
+  border-bottom: none;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+#markdown-content h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+#markdown-content h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+#markdown-content h5,
+#markdown-content h6 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+// 文章页标题
+.vp-page-title h1 {
+  margin-bottom: 0.6rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 719px) {
+  .vp-page-title h1 {
+    font-size: 1.5rem;
+  }
+}
+
+// 首页 hero 收紧
+.vp-blog-hero {
+  height: 300px;
+}
+
+.vp-blog-hero-title {
+  margin: 0.35rem auto;
+  font-size: 1.85rem;
+  font-weight: 600;
+}
+
+.vp-blog-hero-description {
+  margin-top: 0.9rem;
+  font-size: 1.1rem;
+}
+
+.vp-blog-hero-image {
+  max-height: 8rem;
+  margin: 1rem auto;
+}
+
+@media (max-width: 719px) {
+  .vp-blog-hero {
+    height: 260px;
+  }
+
+  .vp-blog-hero-title {
+    font-size: 1.6rem;
+  }
+
+  .vp-blog-hero-image {
+    max-height: 6rem;
+  }
+}
+
+// 引用块
+#markdown-content blockquote {
+  margin: 1rem 0;
+  padding: 0.65rem 0.9rem;
+  border-inline-start: 2px solid
+    color-mix(in srgb, var(--vp-c-accent) 50%, transparent);
+  border-radius: 0 6px 6px 0;
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-mute);
+  font-size: 0.95em;
+  line-height: 1.75;
+}
+
+[vp-content]:not(.custom) #markdown-content blockquote > p {
+  margin: 0.35em 0;
+}
+
+[vp-content]:not(.custom) #markdown-content blockquote > p:first-child {
+  margin-top: 0;
+}
+
+[vp-content]:not(.custom) #markdown-content blockquote > p:last-child {
+  margin-bottom: 0;
+}
+
+// 行内代码
+#markdown-content :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: var(--vp-c-bg-alt);
+  color: color-mix(in srgb, var(--vp-c-accent) 75%, var(--vp-c-text));
+  font-size: 0.88em;
+}

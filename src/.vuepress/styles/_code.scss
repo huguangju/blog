@@ -1,0 +1,62 @@
+// 代码块统一使用 VS Code Dark+ 的尺寸与配色
+:root {
+  --code-font-family: var(--vp-font-mono);
+  --code-font-size: 0.875rem;
+  --code-line-height: 1.7;
+  --code-padding-x: 1.15rem;
+  --code-padding-y: 1rem;
+  --code-border-radius: 8px;
+  --code-title-c-text: rgba(255, 255, 255, 0.55);
+  --code-title-divider: rgba(255, 255, 255, 0.08);
+  --copy-code-c-text: rgba(255, 255, 255, 0.45);
+  --copy-code-c-hover: rgba(255, 255, 255, 0.08);
+}
+
+div[class*="language-"] {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] div[class*="language-"] {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+// 右上角语言标签
+div[class*="language-"]:before {
+  top: 0.85em;
+  right: 1.1em;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+// 带标题的代码块
+.code-block-title-bar {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+}
+
+// 横向滚动条：透明轨道 + 低对比滑块
+div[class*="language-"] pre {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+div[class*="language-"] pre::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+div[class*="language-"] pre::-webkit-scrollbar-track,
+div[class*="language-"] pre::-webkit-scrollbar-track-piece {
+  border-radius: 0;
+  background: transparent;
+}
+
+div[class*="language-"] pre::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+div[class*="language-"] pre::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
