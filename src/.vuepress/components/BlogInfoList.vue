@@ -14,6 +14,12 @@ import { DropTransition } from "vuepress-theme-hope/client";
 
 // 标签置首、文章置末，与导航顺序保持一致
 const TYPES = [
+  {
+    key: "timeline",
+    label: "时间轴",
+    icon: TimelineIcon,
+    component: TimelineList,
+  },
   { key: "tag", label: "标签", icon: TagIcon, component: TagsInfo },
   {
     key: "category",
@@ -21,18 +27,12 @@ const TYPES = [
     icon: CategoryIcon,
     component: CategoriesInfo,
   },
-  {
-    key: "timeline",
-    label: "时间轴",
-    icon: TimelineIcon,
-    component: TimelineList,
-  },
   { key: "article", label: "文章", icon: ArticleIcon, component: ArticlesInfo },
 ] as const;
 
 type BlogType = (typeof TYPES)[number]["key"];
 
-const activeType = ref<BlogType>("tag");
+const activeType = ref<BlogType>("timeline");
 
 const activeComponent = computed(
   () =>

@@ -1,6 +1,5 @@
 import { hopeTheme } from "vuepress-theme-hope";
 import navbar from "./navbar.js";
-import sidebar from "./sidebar.js";
 
 // custom: true 开启组件替换，配合 config.ts 中的 alias 使用
 export default hopeTheme({
@@ -20,8 +19,8 @@ export default hopeTheme({
   // 导航栏
   navbar,
 
-  // 侧边栏
-  sidebar,
+  // 不使用侧边栏
+  sidebar: false,
 
   // 页脚
   footer: "Copyright © 2022-2026 Hugo",
@@ -59,6 +58,8 @@ export default hopeTheme({
       ],
     },
     codeTabs: true,
+    // 流程图渲染，使用 ```mermaid 代码块（mermaid 12）
+    mermaid: true,
   },
 
   plugins: {

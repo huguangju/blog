@@ -29,14 +29,11 @@ src/                     # 文档根目录，所有内容都在这里
 ├── .vuepress/           # 站点配置
 │   ├── config.ts        # 全局配置（title、lang、head）
 │   ├── theme.ts         # 主题、插件、评论、代码高亮
-│   ├── navbar.ts        # 顶部导航
-│   ├── sidebar.ts       # 侧边栏
+│   ├── navbar.ts        # 顶部导航（主页、导航）
 │   └── styles/          # 主题色、断点、样式变量
-├── frontend/            # 前端：按主题分 vue / utils / engineering / performance
-│   └── source-code/     # 源码解析专题索引页（只做索引，不存放文章）
-├── algorithm/           # 算法：内容少时先扁平存放
-├── reading/             # 读书：technical/<书名>，一本书 ≥2 篇再建目录
-└── resources/           # 导航（单页）
+├── posts/               # 所有文章，扁平存放，不建子目录
+├── resources/           # 导航（单页）
+└── README.md            # 主页
 ```
 
 生成目录 `node_modules/`、`src/.vuepress/{.cache,.temp,dist}/` **禁止手动编辑或提交**（已在 `.gitignore` 中）。
@@ -45,11 +42,9 @@ src/                     # 文档根目录，所有内容都在这里
 
 ### 新建文章
 
-- 放在已有主题目录下；新增目录时同步更新 `src/.vuepress/navbar.ts`（导航）和 `sidebar.ts`（侧边栏）
-- **不预建空目录**：同类内容达到 3 篇以上再拆子目录；一个项目 / 一本书只有 1 篇时先扁平存放
-- **主题优先**：目录表达主题（Vue、工程化、性能），内容形态用标签表达（源码解析、读书笔记、教程），不按内容形态建目录
-- 用现有目录的 `README.md` 作为该分类的索引页（统一 `index: false` + `article: false`），只列已有文章，规划内容单独标注
-- 文件名使用英文小写 + 连字符（如 `sliding-window.md`），不用中文或空格
+- 文章统一放在 `src/posts/` 下，保持扁平，不按主题或内容形态建子目录
+- 分类由 frontmatter 的 `category` / `tag` 表达，不再用目录表达主题；新增文章无需改导航或侧边栏
+- 文件名使用英文小写 + 连字符（如 `sliding-window.md`），不用中文或空格；扁平目录下命名要能自解释，必要时加主题前缀（如 `vue-reactivity-fundamentals.md`）
 
 ### Frontmatter
 
@@ -66,7 +61,7 @@ tag:
 
 - `category` 单选顶层分区，取值限定：`前端` / `算法` / `读书`
 - `tag` 表达主题，最多 3 个；类型标签（`源码解析`、`读书笔记`、`教程`、`复盘`）与主题标签（`vue`、`react`、`electron`、`工程化`、`性能优化` 等）分开使用
-- 索引页统一使用 `index: false` + `article: false`；草稿页可加 `article: false`
+- 非文章页面（如导航页）使用 `index: false` + `article: false`；草稿页可加 `article: false`
 - 首页 frontmatter 参考 [src/README.md](src/README.md)
 
 ### 内容要求
@@ -93,7 +88,7 @@ tag:
 
 - [ ] `pnpm type-check` 通过（改动 `.ts` / `.vue` 时）
 - [ ] `pnpm docs:build` 构建成功，无死链、无 frontmatter 报错
-- [ ] 新文章已正确出现在导航/侧边栏
+- [ ] 新文章已出现在主页的文章 / 标签 / 分类列表
 - [ ] 没有把 `.cache/.temp/dist/node_modules` 加入版本控制
 
 ## Git 约定
