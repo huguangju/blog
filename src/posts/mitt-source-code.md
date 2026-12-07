@@ -8,29 +8,27 @@ tag:
   - 工具库
 ---
 
-[mitt](https://github.com/developit/mitt) 是一个轻量级的 JavaScript 事件总线库，可以用于处理事件和消息传递。mitt 提供了一个简单而强大的 API，用于在程序中实现组件之间的松散耦合通信。
-
-本文将探索 mitt 的源码，了解其实现原理。
+[mitt](https://github.com/developit/mitt) 是一个轻量级的 JavaScript 事件总线库，用于处理事件和消息传递。它提供了简单的 API，让程序中的组件可以松散耦合地通信。
 
 ## 了解 Event Emitter / Pub/Sub
 
 在 JavaScript 中，事件发射器（Event Emitter）和发布-订阅（Pub/Sub）模式都属于行为型设计模式。
 
-这两种模式都是用于在程序中实现组件之间的松散耦合，以便它们可以相互通信而不需要直接依赖彼此。这种松散耦合可以提高代码的可维护性和可扩展性。例如，Node.js 中的 EventEmitter 类是一个事件发射器的实现，而 RxJS 库提供了一个强大的发布-订阅模式的实现。
+这两种模式都用于在程序中实现组件之间的松散耦合，让它们可以相互通信，而不必直接依赖彼此。松散耦合能提高代码的可维护性和可扩展性。例如，Node.js 的 EventEmitter 类实现了事件发射器模式，RxJS 则提供了发布-订阅模式的实现。
 
 <!-- more -->
 
 :::info 事件发射器模式
-是一种基于事件的设计模式，它使用一个事件发射器对象来管理事件和事件监听器。事件发射器对象维护一个事件列表，其中每个事件都有一个名称和一个或多个事件监听器。当事件发射器对象触发一个事件时，所有监听该事件的事件监听器都会被调用，并传递给它们相关的数据。事件发射器模式通常用于**处理异步事件**，例如用户交互、网络请求和定时器等。
+是一种基于事件的设计模式，它用事件发射器对象来管理事件和监听器。该对象维护一个事件列表，每个事件都有名称和一个或多个监听器。触发某个事件时，所有监听该事件的监听器都会被调用，并收到相关数据。事件发射器模式通常用于**处理异步事件**，例如用户交互、网络请求和定时器。
 :::
 
 :::info 发布-订阅模式
-是一种基于消息的设计模式，它使用一个主题（或发布者）对象来管理消息和订阅者对象。主题对象维护一个消息列表，其中每个消息都有一个名称和一个或多个订阅者。当主题对象发送一条消息时，所有订阅该消息的订阅者都会收到该消息，并采取适当的行动。发布-订阅模式通常用于**处理解耦逻辑**，例如模块之间的通信、组件之间的通信和跨页面的通信等。
+是一种基于消息的设计模式，它用主题（或发布者）对象来管理消息和订阅者。主题对象维护一个消息列表，每个消息都有名称和一个或多个订阅者。发送一条消息时，所有订阅该消息的订阅者都会收到，并采取相应的行动。发布-订阅模式通常用于**处理解耦逻辑**，例如模块之间的通信、组件之间的通信和跨页面通信。
 :::
 
 ## 源码解析
 
-mitt 的核心源码只包含了一个函数，它返回一个事件管理对象（下面的代码移除 TypeScript 相关内容，以便于理解）。
+mitt 的核心源码只有一个函数，它返回一个事件管理对象（下面的代码移除了 TypeScript 相关内容，便于理解）。
 
 ```javascript
 /**
@@ -145,20 +143,20 @@ emitter.off('foo', onFoo)  // 移除监听
 handlers.splice(handlers.indexOf(handler) >>> 0, 1);
 ```
 
-`>>> 0` 是一种位运算技巧，用于将索引转换为非负整数（因为 JavaScript 中的位运算符只能用于 32 位整数）。
+`>>> 0` 是一种位运算技巧，用来把索引转成非负整数（JavaScript 的位运算符只处理 32 位整数）。
 
-`handlers.indexOf(handler)` 返回指定处理函数在处理函数列表中的索引，如果处理函数不存在于列表中，则返回 -1。
-此时，执行 `-1 >>> 0`，其结果为 4294967295，远大于 handlers 数组长度。
-当 `splice()` 方法的第一个参数大于或等于数组的长度时，它不会删除任何元素。
+`handlers.indexOf(handler)` 返回指定处理函数在列表中的索引；如果处理函数不在列表中，则返回 -1。
+此时 `-1 >>> 0` 的结果为 4294967295，远大于 `handlers` 数组长度。
+当 `splice()` 的第一个参数大于或等于数组长度时，它不会删除任何元素。
 
-这样做的目的是为了**避免出现负数索引值**，因为负数索引值会导致删除错误的处理函数。
+这样是为了**避免负数索引**，因为负数索引会导致删除错误的处理函数。
 
 :::info -1 >>> 0 的执行过程
-在 JavaScript 中可使用 `>>>` 将有符号整数转为无符号整数。
+在 JavaScript 中，`>>>` 可以把有符号整数转为无符号整数。
 
-将 `-1` 表示为二进制数，即 `11111111 11111111 11111111 11111111`。
-执行无符号右移操作，将该二进制数向右移动 0 位，即不移动，得到的结果仍为 `11111111 11111111 11111111 11111111`。
-将结果转换为十进制数，即 4294967295。因此，`-1 >>> 0` 的结果为 4294967295。
+`-1` 的二进制表示是 `11111111 11111111 11111111 11111111`。
+对它做无符号右移 0 位，结果不变，仍是 `11111111 11111111 11111111 11111111`。
+转成十进制就是 4294967295。因此，`-1 >>> 0` 的结果为 4294967295。
 :::
 
 ### 创建数组副本
@@ -169,13 +167,13 @@ handlers.slice().map((handler) => {
 });
 ```
 
-使用 `slice()` 方法可以在不修改原始数组的情况下创建一个新的数组副本，它包含原始数组中的所有元素，因此对新数组的操作不会影响原始数组。
+`slice()` 会在不修改原数组的前提下返回一个新数组，包含所有元素；对新数组的操作不会影响原数组。
 
-除此之外，还有以下几种方式可复制数组：
+除此之外，还有以下几种复制数组的方式：
 
 - `arr.concat[]`
 - 展开运算符 `[...arr]`
-- Array.from(arr)
+- `Array.from(arr)`
 
 ## 添加 TypeScript 类型
 
@@ -206,7 +204,7 @@ export type EventHandlerMap<Events extends Record<EventType, unknown>> = Map<
 >;
 ```
 
-事件管理对象:
+事件管理对象：
 
 ```typescript
 export interface Emitter<Events extends Record<EventType, unknown>> {
@@ -224,7 +222,7 @@ export interface Emitter<Events extends Record<EventType, unknown>> {
 }
 ```
 
-在 mitt 函数中使用上述定义的类型
+在 mitt 函数中使用上述定义的类型：
 
 ```typescript
 function mitt<Events extends Record<EventType, unknown>>(all?: EventHandlerMap<Events>): Emitter<Events> {
@@ -241,7 +239,7 @@ function mitt<Events extends Record<EventType, unknown>>(all?: EventHandlerMap<E
 
 ## 构建
 
-项目构建从 scripts 命令定义看起。
+先看 scripts 中定义的构建命令。
 
 ```json
 {
@@ -272,23 +270,23 @@ function mitt<Events extends Record<EventType, unknown>>(all?: EventHandlerMap<E
 
 ### 常用工具和命令
 
-**`npm-run-all`**：提供简单的方式来运行多个 npm scripts 命令。如上面的 `npm-run-all --silent typecheck lint mocha test-types` 命令，将按照定义的顺序依次运行。
+**`npm-run-all`**：用来运行多个 npm scripts 命令。上面的 `npm-run-all --silent typecheck lint mocha test-types` 会按定义的顺序依次执行。
 
 其它参数：
 
-- `--silent`：禁止输出额外的信息，使输出更简洁
+- `--silent`：禁止输出额外的信息，让输出更简洁
 - `-p`：并行运行多个命令
-- `-s`：指定一组任务按照顺序依次执行
+- `-s`：指定一组任务按顺序依次执行
 
-**`rimraf`**：跨平台的 Node.js 模块，提供简单的方式来删除文件和目录。它的作用类似于 Unix/Linux 系统中的 `rm -rf` 命令，但也可以在 Windows 系统中使用。
+**`rimraf`**：跨平台的 Node.js 模块，用来删除文件和目录。作用类似 Unix/Linux 的 `rm -rf`，但也能在 Windows 上使用。
 
 **npm t**：`npm test` 的别名
 
 ### 测试
 
-本库使用 `Mocha` 写测试，`mocha test` 命令会运行 mocha 测试，它会查找 `test` 目录下的测试文件，并执行这些测试。
+本库用 `Mocha` 写测试。`mocha test` 会查找 `test` 目录下的测试文件并执行。
 
-其配置在 package.json 中，将会被 mocha 命令读取并应用到测试运行中:
+配置写在 package.json 中，mocha 运行时会读取：
 
 ```json
 {
@@ -310,20 +308,20 @@ function mitt<Events extends Record<EventType, unknown>>(all?: EventHandlerMap<E
 }
 ```
 
-并使用 [`Chai`](https://github.com/chaijs/chai) 和 [`Sinon`](https://github.com/sinonjs/sinon) 库来进行单元测试。其中，Chai 提供了一组断言函数，用于判断测试结果是否符合预期，而 Sinon 则提供了一组用于创建测试所需的测试桩和测试桩验证函数等工具函数。
+单元测试使用 [`Chai`](https://github.com/chaijs/chai) 和 [`Sinon`](https://github.com/sinonjs/sinon)。Chai 提供断言函数，用来判断结果是否符合预期；Sinon 提供创建测试桩、验证测试桩等工具。
 
 :::info Mocha
-测试框架，可编写和运行代码测试。提供了简单灵活的语法来定义测试用例，并且可以与各种断言库一起使用，以对代码的行为进行断言。
-Mocha 可以在浏览器和 Node.js 环境中运行测试，并通过使用回调、Promises 和 async/await 实现异步测试。
+测试框架，用于编写和运行测试。它提供简单灵活的语法来定义测试用例，可以和各类断言库配合，对代码行为进行断言。
+Mocha 能在浏览器和 Node.js 中运行测试，并通过回调、Promises 和 async/await 实现异步测试。
 
-Mocha 还具有丰富的功能，例如测试分组、测试跳过和测试覆盖报告等。总的来说，Mocha 是一个确保 JavaScript 代码质量和正确性的好工具。
+它还支持测试分组、测试跳过和测试覆盖报告等功能。
 :::
 
 ### 类型检测
 
-`tsc` 是 TypeScript 的编译器命令，用于将 TypeScript 代码编译为 JavaScript 代码。`--noEmit` 是 tsc 命令的一个选项，表示编译器不会将编译后的 JavaScript 代码写入到文件中，而只会对代码进行**类型检查和语法分析**等操作。
+`tsc` 是 TypeScript 编译器，负责把 TypeScript 代码编译成 JavaScript。`--noEmit` 选项让编译器只做**类型检查和语法分析**，不把编译结果写入文件。
 
-这个选项通常用于在开发过程中进行类型检查，而不生成任何实际的输出文件。这可在开发过程中尽早地发现类型错误，从而减少调试时间和代码错误。
+它通常用于开发阶段的类型检查，不生成输出文件，便于尽早发现类型错误，减少调试时间和代码错误。
 
 :::warning
 `--noEmit` 选项并不会完全禁止 tsc 编译器的输出，它仍然会向终端输出类型检查和语法分析的结果。可以使用 `--pretty false` 选项完全禁止 tsc 编译器的输出。
@@ -331,7 +329,7 @@ Mocha 还具有丰富的功能，例如测试分组、测试跳过和测试覆�
 
 ### eslint
 
-eslint 采用在 package.json 内配置的方式（也可使用独立的 `.eslintrc` 配置文件）。
+ESLint 的配置写在 package.json 里（也可以用独立的 `.eslintrc` 文件）。
 
 ```json
 {
@@ -371,16 +369,16 @@ eslint 采用在 package.json 内配置的方式（也可使用独立的 `.eslin
 }
 ```
 
-- extends：指定要使用的ESLint配置。
-- parser：指定解析器。
-- parserOptions：指定解析器的选项。
-- env：指定代码运行的环境。
-- globals：指定全局变量。
-- rules：指定要应用的规则。
+- `extends`：指定要使用的 ESLint 配置。
+- `parser`：指定解析器。
+- `parserOptions`：解析器的选项。
+- `env`：代码运行的环境。
+- `globals`：全局变量。
+- `rules`：应用的规则。
 
 ### 其他 package.json 配置
 
-以下属性都是为了让模块可以在不同的环境下被正确地导入和使用，以提高模块的可移植性和兼容性。同时，`microbundle` 打包时也可能用到其中的配置。
+下面这些属性让模块能在不同环境下正确导入和使用，提高可移植性和兼容性；`microbundle` 打包时也可能读取其中一些配置。
 
 ```json
 {
@@ -414,34 +412,34 @@ eslint 采用在 package.json 内配置的方式（也可使用独立的 `.eslin
 
 ### 打包
 
-本项目使用 [microbundle](https://github.com/developit/microbundle) 打包。`microbundle` 是一个零配置的 JavaScript 模块打包工具，可以将 JavaScript 模块打包成 CommonJS、ES modules 和 UMD 格式，从而可以在 Node.js 和浏览器环境中使用。
+本项目用 [microbundle](https://github.com/developit/microbundle) 打包。`microbundle` 是一个零配置的 JavaScript 模块打包工具，能把模块打包成 CommonJS、ES modules 和 UMD 格式，供 Node.js 和浏览器使用。
 
-其特点是简单易用，无需配置，只需要在命令行中运行 `microbundle` 命令即可进行打包。另外，它还支持一些常用的特性，比如压缩、代码分离等等。
+它不需要配置，在命令行运行 `microbundle` 即可打包，也支持压缩、代码分离等特性。
 
-在 `microbundle -f es,cjs,umd` 命令中，`-f` 参数用于指定打包的格式，可以同时指定多个格式，用逗号隔开。
-在这个命令中，`es` 表示打包成 ES modules 格式，`cjs` 表示打包成 CommonJS 格式，`umd` 表示打包成 UMD 格式。
+`microbundle -f es,cjs,umd` 中，`-f` 用来指定打包格式，多个格式用逗号分隔。
+其中 `es` 表示 ES modules，`cjs` 表示 CommonJS，`umd` 表示 UMD。
 
-如果不指定 `-f` 参数，默认情况下 microbundle 会打包成 CommonJS 和 ES modules 格式。
+不指定 `-f` 时，microbundle 默认打包成 CommonJS 和 ES modules。
 
 ### 提交/发布
 
-`release` 上提供了提交代码，打标签，推送到 Git 仓库，发布到 npm 等操作。
+`release` 脚本会提交代码、打标签、推送到 Git 仓库并发布到 npm。
 
-- `git commit -am $npm_package_version`：提交代码，并使用当前版本号作为提交信息。
-- `git tag $npm_package_version`：打标签，并使用当前版本号作为标签名
-- `git push`: 推送代码到 Git 仓库
-- `git push --tags`: 推送标签到 Git 仓库
-- `npm publish`：发布包到 npm
+- `git commit -am $npm_package_version`：提交代码，用当前版本号作为提交信息。
+- `git tag $npm_package_version`：打标签，用当前版本号作为标签名。
+- `git push`：推送代码到 Git 仓库。
+- `git push --tags`：推送标签到 Git 仓库。
+- `npm publish`：发布包到 npm。
 
 :::info $npm_package_version
-是一个环境变量，它包含了当前项目的版本号。在 `npm scripts` 命令中，可以使用 `$npm_package_version` 来引用当前项目的版本号。这个环境变量是由 npm 在运行命令时自动设置的，无需手动设置。
+是 npm 运行 scripts 时自动设置的环境变量，值为当前项目的版本号，可以直接在命令中引用，无需手动设置。
 :::
 
 ### Github 工作流
 
-工作流用于在 GitHub 上进行持续集成（CI），配置文件放在 .github 目录下。
+工作流用于在 GitHub 上进行持续集成（CI），配置文件放在 `.github` 目录下。
 
-`.github/main.yml` 文件在项目的 `pull request` 和 `push` 事件中触发自动化构建和测试，配置如下：
+`.github/main.yml` 定义的工作流会在项目的 `pull request` 和 `push` 事件中触发自动化构建和测试，配置如下：
 
 ```shell
 # 定义名为 CI 的工作流
@@ -483,17 +481,17 @@ jobs:
 
 ```
 
-`compressed-size.yml` 工作流文件定义了一个名为 `Compressed Size` 的工作流，主要使用 `preactjs/compressed-size-action@v2` 动作来计算代码库中指定文件的压缩大小，pattern 参数用于指定要计算压缩大小的文件路径模式。
+`compressed-size.yml` 定义了名为 `Compressed Size` 的工作流，用 `preactjs/compressed-size-action@v2` 计算仓库中指定文件的压缩后大小；`pattern` 参数指定要检查的文件路径模式。
 
 ## 文档
 
-本库的 API 文件使用 [documentation](https://github.com/documentationjs/documentation) 自动生成。
+本库的 API 文档使用 [documentation](https://github.com/documentationjs/documentation) 自动生成。
 
-`documentation` 是一个 JavaScript 文档生成工具，它可以根据代码中的注释自动生成文档。它支持多种文档格式，包括 HTML、Markdown、JSON 和 DocPad 等。
+`documentation` 是一个 JavaScript 文档生成工具，可以根据代码中的注释生成文档，支持 HTML、Markdown、JSON 和 DocPad 等格式。
 
-如上文定义的 docs 命令，`"docs": "documentation readme src/index.ts --section API -q --parse-extension ts"`。该命令的作用在 `src/index.ts` 文件中查找 API 部分的注释（使用 `--section API` 参数），并将其转换为 Markdown 格式的文档输出到控制台（`readme` 参数）。其中，`-q` 参数表示以安静模式运行，不输出冗余信息，`--parse-extension ts` 参数表示解析 TypeScript 文件。
+上面的 docs 命令是 `"docs": "documentation readme src/index.ts --section API -q --parse-extension ts"`。它在 `src/index.ts` 中查找 API 部分的注释（`--section API` 参数），转换为 Markdown 格式输出到控制台（`readme` 参数）；`-q` 表示安静模式，不输出冗余信息，`--parse-extension ts` 表示解析 TypeScript 文件。
 
 ## 总结
 
-mitt 是一个非常小巧、灵活的 JavaScript 事件管理库，它的源码非常简洁。通过分析 mitt 的源码，可以了解了它是如何实现事件管理的。
+mitt 是一个小巧灵活的 JavaScript 事件管理库，源码很简洁。通过阅读源码，可以了解它如何管理事件。
 

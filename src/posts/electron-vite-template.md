@@ -27,22 +27,22 @@ ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-
 执行 `yarn dev`启动项目，带 HMR。
 
 ## 开发构建
-`yarn dev` 执行的入口文件为 `.electron-vite/dev-runner.ts`，用于开发环境代码构建。<br />此文件在 `init` 函数中主依次启动渲染进程、主进程、Electron。
+`yarn dev` 执行的入口文件为 `.electron-vite/dev-runner.ts`，用于开发环境代码构建。<br />此文件在 `init` 函数中依次启动渲染进程、主进程和 Electron。
 > 最开始，使用 [cfonts](https://www.npmjs.com/package/cfonts) 在终端中显示彩色的 ASCII 艺术字体 `electron-vite`。
 
 ### 渲染进程
 
 > Electron 的渲染进程是指在 Electron 应用程序中运行的 JavaScript 代码，它们负责渲染和处理用户界面。每个 Electron 窗口都有一个对应的渲染进程，这个渲染进程负责显示窗口中的内容和处理用户输入。渲染进程可以与主进程进行通信，以便实现更复杂的功能。
 
-此项目中渲染进程的交由 Vite 处理，用于快速搭建 Web 应用程序的开发环境，并提供快速的热更新和构建功能，以提高开发效率和构建速度。
+此项目的渲染进程由 Vite 处理，负责搭建 Web 应用的开发环境，并提供热更新和构建能力，以加快开发与构建。
 
 #### 本地开发服务器
 
-先使用 [portfinder](https://www.npmjs.com/package/portfinder) 获取一个可用的端口号，并将该端口号设置为 `process.env.PORT` 的值。<br />然后，它调用 Vite 的`createServer` 函数创建一个 Vite 服务器，并将 `vite.config.ts` 文件作为配置文件传递给该函数。<br />最后，使用 `server.listen` 方法启动服务器（使用上面获取的端口号）。
+先用 [portfinder](https://www.npmjs.com/package/portfinder) 获取一个可用的端口号，写入 `process.env.PORT`。<br />再用 Vite 的 `createServer` 以 `vite.config.ts` 为配置创建服务器，最后调用 `server.listen` 在这个端口上启动它。
 
 #### Vite 配置
 
-本地开发服务器由 Vite 创建，其配置文件位于`.electron-vite/vite.config.ts`。
+本地开发服务器由 Vite 创建，配置文件位于 `.electron-vite/vite.config.ts`。
 
 ```typescript
 defineConfig({
@@ -96,7 +96,7 @@ defineConfig({
 
 #### 监听文件变化
 
-主进程启动入口为 `startMain` 函数，返回 Promise 函数。该函数会启动 Electron 主进程并监听主进程文件的变化。当主进程文件发生变化时，会输出日志信息；当主进程文件被修改后重启 Electron 进程时，杀掉当前运行的 Electron 进程，再启动一个新的 Electron 进程。
+主进程启动入口是 `startMain` 函数，返回一个 Promise。它启动 Electron 主进程并监听主进程文件的变化：文件变动时输出日志；需要重启时，先结束当前运行的 Electron 进程，再启动一个新的进程。
 
 ```typescript
 new Promise((resolve, reject) => {
@@ -138,7 +138,7 @@ new Promise((resolve, reject) => {
 
 #### Rollup
 
-主进程代码基于 rollup 构建，其配置文件为`.electron-vite/rollup.config.ts`，其主要内容如下：
+主进程代码基于 rollup 构建，配置文件为 `.electron-vite/rollup.config.ts`，主要内容如下：
 
 ```typescript
 const config = getConfig(); // 读取 env 目录下的 *.env 文件
@@ -297,7 +297,7 @@ if (process.defaultApp) {
 
 ### 初始化窗口
 
-上面代码中的 `new InitWindow().initWindow()`用于初始化窗口设置，源码位于 `src/main/services/windowManager.ts`，用于初始化 Electron 应用程序的主进程。它创建了一个 `MainInit` 类，该类负责创建应用程序的主窗口和加载窗口（主窗口加载完成前显示），并在必要时处理窗口的崩溃和无响应情况。同时，还设置了窗口菜单和 IPC 通信。
+上面代码中的 `new InitWindow().initWindow()` 负责初始化窗口，源码位于 `src/main/services/windowManager.ts`，用来初始化 Electron 应用的主进程。其中创建的 `MainInit` 类负责创建主窗口和加载窗口（主窗口加载完成前显示），并在必要时处理窗口崩溃和无响应，同时设置窗口菜单和 IPC 通信。
 
 ```typescript
 class MainInit {
@@ -379,7 +379,7 @@ class MainInit {
 
 ### 进程通信（IPC）
 
-上方代码中的 `setIpc.Mainfunc()`从同目录下的 `ipcMain.ts`引入。设置了几个 IPC处理函数，用于在 Electron 应用程序的主进程和渲染器进程之间进行通信。包括：
+上方代码中的 `setIpc.Mainfunc()` 从同目录的 `ipcMain.ts` 引入，注册了若干 IPC 处理函数，用于主进程和渲染进程之间的通信，包括：
 
 - `IsUseSysTitle`：返回一个布尔值，指示应用程序是否应该使用系统标题栏
 - `windows-mini`：最小化发送消息的窗口
@@ -393,11 +393,11 @@ class MainInit {
 - `open-errorbox`: 显示具有标题和消息的错误框
 - `start-server`: 启动本地服务器并返回其状态
 - `stop-server`: 停止本地服务器并返回其状态
-> `ipcMain.handle(channel, listener)` 用于为一个 invokeable 的 IPC 添加一个 handler。每当一个渲染进程调用 `ipcRenderer.invoke(channel, ...args)` 时这个处理器就会被调用。
+> `ipcMain.handle(channel, listener)` 为可被 invoke 的 IPC 注册一个处理函数；渲染进程调用 `ipcRenderer.invoke(channel, ...args)` 时，它就会被触发。
 
 #### 检查更新
 
-在上方的 `check-update`中处理检查更新，代码位于 `src/main/services/checkupdate.ts`，该类为 `electron-updater` 包提供的 `autoUpdater` 模块设置事件监听器，包括：
+检查更新由 `check-update` 处理，代码位于 `src/main/services/checkupdate.ts`。该类为 `electron-updater` 提供的 `autoUpdater` 模块注册事件监听器，包括：
 
 - `error`：在更新过程中发生错误时触发
 - `checking-for-update`：当更新过程开始时触发
@@ -412,7 +412,7 @@ class MainInit {
 - `checkUpdate`: 检查是否有更新，并根据更新状态向渲染进程发送消息
 - `quitAndInstall`: 退出应用程序并安装更新
 
-> [electron-updater](https://github.com/electron-userland/electron-builder/blob/master/packages/electron-updater/README.md) 是一个 Electron 应用程序自动更新的库，可以方便地实现应用程序的自动更新功能，提高用户体验和开发效率。它支持多种更新方式，并提供了许多可配置的选项，可以自定义更新的行为和外观。
+> [electron-updater](https://github.com/electron-userland/electron-builder/blob/master/packages/electron-updater/README.md) 是 Electron 应用的自动更新库，支持多种更新方式，并提供多项配置，可自定义更新的行为和外观。
 
 #### 热更新
 
@@ -420,7 +420,7 @@ class MainInit {
 
 ## 渲染进程
 
-渲染进程负责呈现用户界面。此项目采用 Vue3 + Vite 开发，`src/renderer` 下即为整个 用户界面代码，结构跟传统 Web 应用一致。`index.html`作用入口，会被 `BrowserWindow`实例通过 `loadURL` 加载。
+渲染进程负责呈现用户界面。此项目采用 Vue3 + Vite 开发，`src/renderer` 下就是全部用户界面代码，结构与传统 Web 应用一致。`index.html` 作为入口，由 `BrowserWindow` 实例通过 `loadURL` 加载。
 
 ## 问题
 
