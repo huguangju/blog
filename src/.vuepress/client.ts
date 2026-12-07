@@ -5,4 +5,44 @@ import "@fontsource-variable/inter";
 import "@fontsource/maple-mono/400.css";
 import "lxgw-wenkai-screen-webfont/lxgwwenkaiscreen.css";
 
-export default defineClientConfig({});
+// active-header-links 滚动同步 URL hash 时，会在导航状态上写入该标记
+const SKIP_SCROLL_RESTORATION_KEY = "__VUEPRESS_SKIP_SCROLL_RESTORATION__";
+
+const isSkippedNavigation = (to: unknown): boolean => {
+  if (typeof to !== "object" || to === null) return false;
+
+  const state = (to as { state?: Record<string, unknown> }).state;
+
+  return state?.[SKIP_SCROLL_RESTORATION_KEY] === true;
+};
+
+export default defineClientConfig({
+  enhance({ router }) {
+    // 服务端渲染没有 DOM
+    if (typeof window === "undefined") return;
+
+    // 主题为了配合页面过渡设置了 scrollBehavior，但它不识别 VuePress 的
+    // 跳过滚动标记：active-header-links 同步 hash 时会被主题拉回标题位置。
+    // 这里记录跳过标记，并让 scrollBehavior 跳过对应导航。
+    let skipNextScroll = false;
+    const originalReplace = router.replace.bind(router);
+
+    router.replace = ((to, ...args) => {
+      if (isSkippedNavigation(to)) skipNextScroll = true;
+
+      return originalReplace(to, ...args);
+    }) as typeof router.replace;
+
+    const originalScrollBehavior = router.options.scrollBehavior;
+
+    router.options.scrollBehavior = (to, from, savedPosition) => {
+      if (skipNextScroll) {
+        skipNextScroll = false;
+
+        return false;
+      }
+
+      return originalScrollBehavior?.(to, from, savedPosition);
+    };
+  },
+});

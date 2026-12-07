@@ -2,6 +2,7 @@ allowBuilds:
   '@parcel/watcher': true
 
 overrides:
+  '@vuepress/plugin-active-header-links': 2.0.0-rc.142
   'picomatch@<2.3.2': 2.3.2
   'js-yaml@3': 3.15.2
   'source-map-js@<1.2.2': 1.2.2
