@@ -2,6 +2,7 @@ import { hopeTheme } from "vuepress-theme-hope";
 import navbar from "./navbar.js";
 import sidebar from "./sidebar.js";
 
+// custom: true 开启组件替换，配合 config.ts 中的 alias 使用
 export default hopeTheme({
   hostname: "https://huguangju.cn",
 
@@ -74,4 +75,4 @@ export default hopeTheme({
       categoryId: "DIC_kwDOAYdYeM4CVHFl",
     },
   },
-});
+}, { custom: true });
