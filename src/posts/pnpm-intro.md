@@ -1,5 +1,5 @@
 ---
-title: pnpm 12 依赖管理笔记
+title: pnpm 12 依赖管理
 date: 2026-12-07
 category:
   - 前端

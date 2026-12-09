@@ -5,6 +5,8 @@ import "@fontsource-variable/inter";
 import "@fontsource/maple-mono/400.css";
 import "lxgw-wenkai-screen-webfont/lxgwwenkaiscreen.css";
 
+import Live2DPet from "./components/Live2DPet.vue";
+
 // active-header-links 滚动同步 URL hash 时，会在导航状态上写入该标记
 const SKIP_SCROLL_RESTORATION_KEY = "__VUEPRESS_SKIP_SCROLL_RESTORATION__";
 
@@ -17,6 +19,9 @@ const isSkippedNavigation = (to: unknown): boolean => {
 };
 
 export default defineClientConfig({
+  // 挂在应用根节点：只初始化一次，路由切换时不会被销毁重建
+  rootComponents: [Live2DPet],
+
   enhance({ router }) {
     // 服务端渲染没有 DOM
     if (typeof window === "undefined") return;
