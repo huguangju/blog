@@ -1,3 +1,14 @@
+// 全局字号：主题默认 html 为 12pt（16px），这里整体放大到 17px
+html {
+  font-size: 17px;
+}
+
+// 主题在 body 上设了 font-synthesis: style，只允许合成斜体，会禁用伪粗体。
+// 霞鹜文楷只有 400 一个字重，若不恢复 weight 合成，中文永远不会加粗。
+body {
+  font-synthesis: weight style;
+}
+
 // 正文
 [vp-content]:not(.custom) #markdown-content {
   font-size: 1rem;
