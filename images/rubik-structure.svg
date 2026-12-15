@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="三阶魔方结构示意图">
+<style>
+  .piece { stroke: rgba(23,28,33,.28); stroke-width: 1.2; stroke-linejoin: round; }
+  .badge { fill: #232a30; stroke: #6b747c; stroke-width: 1.2; }
+  .badge-text { fill: #fff; font: 600 13px/1 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; text-anchor: middle; dominant-baseline: central; }
+  .leader { stroke: #6b747c; stroke-width: 1.2; stroke-dasharray: 3 4; fill: none; }
+  .glow { fill: none; stroke: #3b5b7a; stroke-width: 2.4; stroke-linejoin: round; }
+</style>
+<polygon points="240.00,36.00 372.00,102.00 240.00,168.00 108.00,102.00" fill="#eccb63"/>
+<polygon points="108.00,102.00 240.00,168.00 240.00,338.00 108.00,272.00" fill="#3aa06b"/>
+<polygon points="240.00,168.00 372.00,102.00 372.00,272.00 240.00,338.00" fill="#d8504e"/>
+<polygon class="piece" points="240.00,36.77 282.46,58.00 240.00,79.23 197.54,58.00" fill="#eccb63"/>
+<polygon class="piece" points="196.00,58.77 238.46,80.00 196.00,101.23 153.54,80.00" fill="#eccb63"/>
+<polygon class="piece" points="152.00,80.77 194.46,102.00 152.00,123.23 109.54,102.00" fill="#eccb63"/>
+<polygon class="piece" points="284.00,58.77 326.46,80.00 284.00,101.23 241.54,80.00" fill="#eccb63"/>
+<polygon class="piece" points="240.00,80.77 282.46,102.00 240.00,123.23 197.54,102.00" fill="#eccb63"/>
+<polygon class="piece" points="196.00,102.77 238.46,124.00 196.00,145.23 153.54,124.00" fill="#eccb63"/>
+<polygon class="piece" points="328.00,80.77 370.46,102.00 328.00,123.23 285.54,102.00" fill="#eccb63"/>
+<polygon class="piece" points="284.00,102.77 326.46,124.00 284.00,145.23 241.54,124.00" fill="#eccb63"/>
+<polygon class="piece" points="240.00,124.77 282.46,146.00 240.00,167.23 197.54,146.00" fill="#eccb63"/>
+<polygon class="piece" points="108.77,103.38 151.23,124.61 151.23,179.29 108.77,158.06" fill="#3aa06b"/>
+<polygon class="piece" points="108.77,160.04 151.23,181.27 151.23,235.96 108.77,214.73" fill="#3aa06b"/>
+<polygon class="piece" points="108.77,216.71 151.23,237.94 151.23,292.62 108.77,271.39" fill="#3aa06b"/>
+<polygon class="piece" points="152.77,125.38 195.23,146.61 195.23,201.29 152.77,180.06" fill="#3aa06b"/>
+<polygon class="piece" points="152.77,182.04 195.23,203.27 195.23,257.96 152.77,236.73" fill="#3aa06b"/>
+<polygon class="piece" points="152.77,238.71 195.23,259.94 195.23,314.62 152.77,293.39" fill="#3aa06b"/>
+<polygon class="piece" points="196.77,147.38 239.23,168.61 239.23,223.29 196.77,202.06" fill="#3aa06b"/>
+<polygon class="piece" points="196.77,204.04 239.23,225.27 239.23,279.96 196.77,258.73" fill="#3aa06b"/>
+<polygon class="piece" points="196.77,260.71 239.23,281.94 239.23,336.62 196.77,315.39" fill="#3aa06b"/>
+<polygon class="piece" points="240.77,168.61 283.23,147.38 283.23,202.06 240.77,223.29" fill="#d8504e"/>
+<polygon class="piece" points="240.77,225.27 283.23,204.04 283.23,258.73 240.77,279.96" fill="#d8504e"/>
+<polygon class="piece" points="240.77,281.94 283.23,260.71 283.23,315.39 240.77,336.62" fill="#d8504e"/>
+<polygon class="piece" points="284.77,146.61 327.23,125.38 327.23,180.06 284.77,201.29" fill="#d8504e"/>
+<polygon class="piece" points="284.77,203.27 327.23,182.04 327.23,236.73 284.77,257.96" fill="#d8504e"/>
+<polygon class="piece" points="284.77,259.94 327.23,238.71 327.23,293.39 284.77,314.62" fill="#d8504e"/>
+<polygon class="piece" points="328.77,124.61 371.23,103.38 371.23,158.06 328.77,179.29" fill="#d8504e"/>
+<polygon class="piece" points="328.77,181.27 371.23,160.04 371.23,214.73 328.77,235.96" fill="#d8504e"/>
+<polygon class="piece" points="328.77,237.94 371.23,216.71 371.23,271.39 328.77,292.62" fill="#d8504e"/>
+<polygon class="glow" points="152.77,182.04 195.23,203.27 195.23,257.96 152.77,236.73"/>
+<polygon class="glow" points="196.00,102.77 238.46,124.00 196.00,145.23 153.54,124.00"/>
+<polygon class="glow" points="152.77,125.38 195.23,146.61 195.23,201.29 152.77,180.06"/>
+<polygon class="glow" points="240.00,124.77 282.46,146.00 240.00,167.23 197.54,146.00"/>
+<polygon class="glow" points="196.77,147.38 239.23,168.61 239.23,223.29 196.77,202.06"/>
+<polygon class="glow" points="240.77,168.61 283.23,147.38 283.23,202.06 240.77,223.29"/>
+<path class="leader" d="M 66 236 L 174.0 220.0"/>
+<circle class="badge" cx="52" cy="236" r="14"/>
+<text class="badge-text" x="52" y="236">1</text>
+<path class="leader" d="M 58 84 L 185.0 143.7"/>
+<circle class="badge" cx="44" cy="84" r="14"/>
+<text class="badge-text" x="44" y="84">2</text>
+<path class="leader" d="M 484 300 L 240.0 168.0"/>
+<circle class="badge" cx="470" cy="300" r="14"/>
+<text class="badge-text" x="470" y="300">3</text>
+</svg>
