@@ -58,6 +58,8 @@ export default hopeTheme({
       ],
     },
     codeTabs: true,
+    // 图片尺寸语法：![alt =400x](url)
+    imgSize: true,
     // 流程图渲染，使用 ```mermaid 代码块（mermaid 12）
     mermaid: true,
   },

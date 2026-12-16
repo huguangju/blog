@@ -58,3 +58,38 @@
 .vp-tag.active {
   transform: none;
 }
+
+// 时间线滚动条：默认隐藏，悬停时显示
+.timeline-list-wrapper .timeline-content {
+  // Chromium / Safari：同时声明标准属性会让 ::-webkit-scrollbar 失效，
+  // 因此仅对不支持该伪元素的内核（Firefox）启用标准属性
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track,
+  &::-webkit-scrollbar-track-piece {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: transparent;
+  }
+
+  &:hover::-webkit-scrollbar-thumb {
+    background: var(--vp-c-border);
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .timeline-list-wrapper .timeline-content {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+
+    &:hover {
+      scrollbar-color: var(--vp-c-border) transparent;
+    }
+  }
+}
